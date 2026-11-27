@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5 - Graph Algorithms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2>Graph<span>Algorithms</span></h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#mst">MST</a></li>
+            <li><a href="#kruskal">Kruskal</a></li>
+            <li><a href="#dijkstra">Dijkstra</a></li>
+            <li><a href="#team">Team</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">MODULE 5 • DATA STRUCTURES</p>
+        <h1>Understanding <span>Graph Algorithms</span></h1>
+        <p>
+            Explore Minimum Spanning Tree, Kruskal's Algorithm
+            and Dijkstra's Algorithm with simple explanations
+            and examples.
+        </p>
+        <a href="#topics" class="btn">Explore Topics</a>
+    </div>
+</section>
+
+<section class="section" id="topics">
+    <h2>Our Topics</h2>
+    <p class="subtitle">Learn the three important graph concepts.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="number">01</div>
+            <h3>Minimum Spanning Tree</h3>
+            <p>
+                A Minimum Spanning Tree connects all vertices
+                with the minimum total edge weight without cycles.
+            </p>
+            <a href="#mst">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <div class="number">02</div>
+            <h3>Kruskal's Algorithm</h3>
+            <p>
+                Kruskal's Algorithm finds a Minimum Spanning Tree
+                by selecting edges in increasing order of weight.
+            </p>
+            <a href="#kruskal">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <div class="number">03</div>
+            <h3>Dijkstra's Algorithm</h3>
+            <p>
+                Dijkstra's Algorithm finds the shortest path
+                from one source vertex to other vertices.
+            </p>
+            <a href="#dijkstra">Learn More →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section topic-section" id="mst">
+    <h2>01. Minimum Spanning Tree (MST)</h2>
+    <div class="topic-box">
+        <h3>Definition</h3>
+        <p>
+            A Minimum Spanning Tree is a subset of edges in a
+            connected, weighted, undirected graph that connects
+            all vertices with the minimum total weight and
+            contains no cycles.
+        </p>
+
+        <h3>Important Properties</h3>
+        <ul>
+            <li>It connects all vertices.</li>
+            <li>It contains no cycles.</li>
+            <li>For V vertices, it contains V - 1 edges.</li>
+            <li>It has minimum total edge weight.</li>
+        </ul>
+
+        <h3>Applications</h3>
+        <p>
+            Network design, road construction, electrical
+            connections and communication networks.
+        </p>
+    </div>
+</section>
+
+<section class="section topic-section" id="kruskal">
+    <h2>02. Kruskal's Algorithm</h2>
+    <div class="topic-box">
+        <h3>Definition</h3>
+        <p>
+            Kruskal's Algorithm is a greedy algorithm used to
+            find the Minimum Spanning Tree of a connected,
+            weighted, undirected graph.
+        </p>
+
+        <h3>Steps</h3>
+        <ol>
+            <li>Sort all edges in increasing order of weight.</li>
+            <li>Select the edge with the smallest weight.</li>
+            <li>Check whether the edge creates a cycle.</li>
+            <li>If no cycle is formed, add the edge to the MST.</li>
+            <li>Repeat until V - 1 edges are selected.</li>
+        </ol>
+
+        <h3>Example</h3>
+        <p>Consider these weighted edges:</p>
+
+        <table>
+            <tr><th>Edge</th><th>Weight</th></tr>
+            <tr><td>A - B</td><td>2</td></tr>
+            <tr><td>B - C</td><td>3</td></tr>
+            <tr><td>A - C</td><td>4</td></tr>
+            <tr><td>C - D</td><td>5</td></tr>
+            <tr><td>B - D</td><td>6</td></tr>
+        </table>
+
+        <p>
+            Selected MST edges: A-B, B-C and C-D.
+            <strong>Total weight = 10.</strong>
+        </p>
+
+        <button onclick="showKruskal()" class="btn">
+            Show Algorithm Steps
+        </button>
+        <div id="kruskal-result" class="result"></div>
+    </div>
+</section>
+
+<section class="section topic-section" id="dijkstra">
+    <h2>03. Dijkstra's Algorithm</h2>
+    <div class="topic-box">
+        <h3>Definition</h3>
+        <p>
+            Dijkstra's Algorithm is a greedy algorithm used to
+            find the shortest path from a source vertex to all
+            other vertices in a graph with non-negative edge weights.
+        </p>
+
+        <h3>Steps</h3>
+        <ol>
+            <li>Choose the source vertex.</li>
+            <li>Set its distance to zero and other distances to infinity.</li>
+            <li>Select the unvisited vertex with the smallest distance.</li>
+            <li>Update distances of its neighbouring vertices.</li>
+            <li>Repeat until all reachable vertices are visited.</li>
+        </ol>
+
+        <h3>Applications</h3>
+        <ul>
+            <li>GPS navigation systems</li>
+            <li>Road route planning</li>
+            <li>Computer network routing</li>
+            <li>Shortest path problems</li>
+        </ul>
+
+        <button onclick="showDijkstra()" class="btn">
+            Show Algorithm Steps
+        </button>
+        <div id="dijkstra-result" class="result"></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Comparison</h2>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Kruskal's</th>
+            <th>Dijkstra's</th>
+        </tr>
+        <tr>
+            <td>Purpose</td>
+            <td>Finds MST</td>
+            <td>Finds shortest paths</td>
+        </tr>
+        <tr>
+            <td>Approach</td>
+            <td>Greedy</td>
+            <td>Greedy</td>
+        </tr>
+        <tr>
+            <td>Works With</td>
+            <td>Weighted undirected graph</td>
+            <td>Non-negative weighted graph</td>
+        </tr>
+        <tr>
+            <td>Result</td>
+            <td>Minimum spanning tree</td>
+            <td>Shortest path distances</td>
+        </tr>
+    </table>
+</section>
+
+<section class="section team" id="team">
+    <h2>Submitted By</h2>
+    <div class="team-cards">
+        <div class="member">
+            <h3>Vaibhav Patil</h3>
+            <p>ENG25AD022</p>
+        </div>
+
+        <div class="member">
+            <h3>Sibbhi Gupta</h3>
+            <p>ENG25AD0205</p>
+        </div>
+
+        <div class="member">
+            <h3>Chandrani Dutta</h3>
+            <p>ENG25AD0242</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Module 5 - Graph Algorithms | Academic Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
